@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "deephealth"
+version = "0.1.0"
+description = "Deep readiness probes for Python services. Drop-in FastAPI router with parallel checks, per-check timeouts, and critical/non-critical classification."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Spencer Hayes" }]
+keywords = ["healthcheck", "readiness", "liveness", "kubernetes", "sre", "fastapi"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Monitoring",
+]
+dependencies = []
+
+[project.optional-dependencies]
+fastapi = ["fastapi>=0.115.0"]
+postgres = ["sqlalchemy>=2.0.0", "asyncpg>=0.29.0", "greenlet>=3.0.0"]
+redis = ["redis>=5.0.0"]
+http = ["httpx>=0.27.0"]
+all = [
+    "fastapi>=0.115.0",
+    "sqlalchemy>=2.0.0",
+    "asyncpg>=0.29.0",
+    "greenlet>=3.0.0",
+    "redis>=5.0.0",
+    "httpx>=0.27.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.4.0",
+    "fastapi>=0.115.0",
+    "httpx>=0.27.0",
+    "sqlalchemy>=2.0.0",
+    "asyncpg>=0.29.0",
+    "greenlet>=3.0.0",
+    "redis>=5.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/hayesspencer/deephealth"
+Issues = "https://github.com/hayesspencer/deephealth/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/deephealth"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["E501", "B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+asyncio_mode = "auto"
+markers = [
+    "integration: tests that require running services (Postgres, Redis)",
+]
